@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Perpustakaan Digital</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+
+<!-- Navbar -->
+<nav class="bg-indigo-600 text-white px-6 py-4 shadow">
+<h1 class="text-2xl font-bold">📚 Perpustakaan Digital</h1>
+<p class="text-sm opacity-90">Buku Terkenal Indonesia</p>
+</nav>
+
+
+<!-- Search & Genre -->
+<section class="max-w-6xl mx-auto px-4 mt-6">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+<input id="searchInput" type="text" placeholder="Cari buku / penulis" class="md:col-span-2 px-4 py-3 rounded-lg border" />
+<select id="genreSelect" class="px-4 py-3 rounded-lg border">
+<option value="">Semua Genre</option>
+<option value="novel">Novel</option>
+<option value="comic">Comic</option>
+<option value="history">History</option>
+<option value="education">Education</option>
+</select>
+<button onclick="searchBooks()" class="bg-indigo-600 text-white rounded-lg">Search</button>
+</div>
+</section>
+
+
+<!-- Books -->
+<main class="max-w-6xl mx-auto px-4 mt-8">
+<h2 id="sectionTitle" class="text-xl font-semibold mb-4">Buku Terkenal Indonesia</h2>
+<div id="booksContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6"></div>
+<p id="loading" class="text-center text-gray-500 mt-6 hidden">Loading...</p>
+</main>
+
+
+<!-- POPUP DETAIL -->
+<div id="bookModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+<div class="bg-white max-w-md w-full rounded-xl p-5 relative">
+<button onclick="closeModal()" class="absolute top-2 right-3 text-xl">✕</button>
+<img id="modalCover" class="h-60 w-full object-cover rounded mb-4" />
+<h3 id="modalTitle" class="text-lg font-bold"></h3>
+<p id="modalAuthor" class="text-sm text-gray-600"></p>
+<p id="modalDesc" class="text-sm mt-3 text-gray-700 line-clamp-4"></p>
+<button id="readBtn" class="mt-4 w-full bg-indigo-600 text-white py-2 rounded">Baca Buku</button>
+</div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
+</html>

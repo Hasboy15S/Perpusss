@@ -1,0 +1,43 @@
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Baca Buku</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6">
+
+
+<a href="index.html" class="text-indigo-600">← Kembali</a>
+
+
+<div id="reader" class="mt-6 bg-white rounded-xl shadow p-4">
+<p class="text-gray-500">Memuat buku...</p>
+</div>
+
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const key = params.get('key');
+
+
+async function loadBook() {
+const res = await fetch(`https://openlibrary.org${key}.json`);
+const data = await res.json();
+
+
+document.getElementById('reader').innerHTML = `
+<h1 class="text-xl font-bold mb-2">${data.title}</h1>
+<p class="text-sm text-gray-600 mb-4">Buku tersedia di Open Library</p>
+<iframe
+src="https://openlibrary.org${key}"
+class="w-full h-[70vh] border rounded">
+</iframe>
+`;
+}
+
+
+loadBook();
+</script>
+</body>
+</html>
